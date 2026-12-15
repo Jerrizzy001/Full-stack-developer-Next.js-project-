@@ -13,18 +13,18 @@ export default function AdvancedSearch() {
 
   // ✅ UPDATED: Now async + API integration
   const submitForm = async (data) => {
+    // The Met API expects the search-field flag first and q last (q is required by the form)
     let queryParams = [];
-
-    if (data.q?.trim()) queryParams.push(`q=${encodeURIComponent(data.q)}`);
-    if (data.geoLocation) queryParams.push(`geoLocation=${encodeURIComponent(data.geoLocation)}`);
-    if (data.medium) queryParams.push(`medium=${encodeURIComponent(data.medium)}`);
-    if (data.searchBy) queryParams.push(`searchBy=${data.searchBy}`);
+    queryParams.push(data.searchBy === "Artist" ? "artistOrCulture=true" : "title=true");
+    if (data.geoLocation?.trim()) queryParams.push(`geoLocation=${encodeURIComponent(data.geoLocation.trim())}`);
+    if (data.medium?.trim()) queryParams.push(`medium=${encodeURIComponent(data.medium.trim())}`);
     if (data.isHighlight) queryParams.push(`isHighlight=true`);
     if (data.isOnView) queryParams.push(`isOnView=true`);
+    if (data.q?.trim()) queryParams.push(`q=${encodeURIComponent(data.q.trim())}`);
 
-    let queryString = queryParams.length ? queryParams.join("&") : "";
+    let queryString = queryParams.join("&");
 
-    if (queryString) {
+    if (data.q?.trim()) {
       setSearchHistory(await addToHistory(queryString)); // ✅ Save to DB and update atom
       router.push(`/artwork?${queryString}`);
     } else {

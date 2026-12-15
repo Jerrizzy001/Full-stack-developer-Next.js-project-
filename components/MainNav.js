@@ -20,7 +20,7 @@ export default function MainNav() {
   const handleSearchSubmit = async (event) => {
     event.preventDefault();
     if (searchField.trim() !== '') {
-      const queryString = `title=true&q=${searchField}`;
+      const queryString = `title=true&q=${encodeURIComponent(searchField.trim())}`;
       setSearchHistory(await addToHistory(queryString));
       setIsExpanded(false);
       router.push(`/artwork?${queryString}`);

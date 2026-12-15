@@ -6,12 +6,9 @@ import { Card, Button } from 'react-bootstrap';
 import { favouritesAtom } from '@/store';
 import { addToFavourites, removeFromFavourites } from '@/lib/userData';
 
-const fetcher = (url) => fetch(url).then((res) => res.json());
-
 export default function ArtworkCardDetail({ objectID }) {
   const { data, error } = useSWR(
-    objectID ? `https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectID}` : null,
-    fetcher
+    objectID ? `https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectID}` : null
   );
 
   const [favouritesList, setFavouritesList] = useAtom(favouritesAtom);

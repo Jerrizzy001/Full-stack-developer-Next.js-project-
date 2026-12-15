@@ -23,7 +23,11 @@ export default function Artwork() {
   );
 
   useEffect(() => {
-    if (data?.objectIDs) {
+    if (data && !data.objectIDs) {
+      // The Met API returns objectIDs: null when nothing matches
+      setArtworkList([]);
+      setPage(1);
+    } else if (data?.objectIDs) {
       let filteredResults = validObjectIDList.objectIDs.filter((x) => data.objectIDs.includes(x));
 
       let results = [];
