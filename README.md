@@ -1,3 +1,28 @@
+# Met Art Explorer
+
+Search The Met's collection, save favourites and keep a search history. Sign-in and saved data use **Firebase** (Authentication with email and password, plus Cloud Firestore).
+
+## Firebase setup
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project.
+2. **Authentication** > Get started > Sign-in method > enable **Email/Password**.
+3. **Firestore Database** > Create database (production mode), then open the **Rules** tab, paste the contents of `firestore.rules` and click **Publish**.
+4. **Project settings** > General > Your apps > add a **Web** app. Copy `apiKey`, `authDomain`, `projectId` and `appId` from its config.
+5. **Authentication** > Settings > Authorized domains: add your Vercel domain (for example `assignment6-bti.vercel.app`).
+6. Put the four values in `.env.local` (see `.env.example`) and in Vercel > Settings > Environment Variables, then redeploy.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # fill in the values
+npm run dev
+```
+
+To test without a real project, start the emulators with `npx firebase-tools emulators:start --project demo-metart` and set `NEXT_PUBLIC_FIREBASE_USE_EMULATORS=true`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-metart` and any non-empty `NEXT_PUBLIC_FIREBASE_API_KEY`.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
 
 ## Getting Started

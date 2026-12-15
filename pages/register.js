@@ -26,9 +26,9 @@ export default function Register() {
         <h5>Register</h5>
         <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3" controlId="userName">
-            <Form.Label>User Name</Form.Label>
+            <Form.Label>Email</Form.Label>
             <Form.Control
-              type="text"
+              type="email"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               required
