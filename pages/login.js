@@ -27,7 +27,7 @@ export default function Login() {
       await updateAtoms();
       router.push("/favourites");
     } catch (err) {
-      setWarning("Invalid login credentials. Please try again.");
+      setWarning(err.message || "Sign-in failed. Please try again.");
     }
   }
 
