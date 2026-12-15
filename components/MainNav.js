@@ -1,18 +1,21 @@
 import { Navbar, Nav, NavDropdown, Form, FormControl, Button, Container } from 'react-bootstrap';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { searchHistoryAtom } from '@/store';
 import { addToHistory } from '@/lib/userData';
-import { readToken, removeToken } from '@/lib/authenticate'; // ✅ NEW
+import { onUserChange, removeToken } from '@/lib/authenticate';
 
 export default function MainNav() {
   const router = useRouter();
   const [searchField, setSearchField] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchHistory, setSearchHistory] = useAtom(searchHistoryAtom);
-  const token = readToken(); // ✅ Get current user token
+  const [token, setToken] = useState(null); // { userName } when signed in
+
+  // Keep the navbar in step with Supabase sign-in state
+  useEffect(() => onUserChange((user) => setToken(user ? { userName: user.email } : null)), []);
 
   const handleSearchSubmit = async (event) => {
     event.preventDefault();
@@ -25,9 +28,9 @@ export default function MainNav() {
   };
 
   // ✅ Logout function
-  const logout = () => {
+  const logout = async () => {
     setIsExpanded(false);
-    removeToken();
+    await removeToken();
     router.push('/login');
   };
 

@@ -1,3 +1,26 @@
+# Met Art Explorer
+
+Search The Met's collection, save favourites and keep a search history. Sign-in and saved data use **Supabase** (Auth with email and password, plus a Postgres table protected by row level security). There is no separate API server.
+
+## Supabase setup
+
+1. In the [Supabase dashboard](https://supabase.com/dashboard), create a project (or use the existing one).
+2. **SQL Editor**: run `supabase/migrations/20261215000000_user_data.sql`. It creates `public.user_data` (one row per user with `favourites` and `history`) and the row level security policies so each user can only read and change their own row.
+3. **Authentication > Sign In / Providers**: make sure **Email** is enabled. If **Confirm email** is on, new users get a confirmation link and must open it before logging in; the app tells them so.
+4. **Authentication > URL Configuration**: set **Site URL** to your deployed URL (for example `https://assignment6-bti.vercel.app`) so confirmation links come back to the app.
+5. **Project Settings > API**: copy the project URL and the **publishable** key (the legacy `anon` key also works). Never put the `service_role` or secret key in this app.
+6. Put both values in `.env.local` (see `.env.example`) and in Vercel > Settings > Environment Variables, then redeploy.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # fill in the values
+npm run dev
+```
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
 
 ## Getting Started

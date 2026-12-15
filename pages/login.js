@@ -36,9 +36,9 @@ export default function Login() {
       <h1>Login</h1>
       <Form onSubmit={handleSubmit}>
         <Form.Group>
-          <Form.Label>User Name:</Form.Label>
+          <Form.Label>Email:</Form.Label>
           <Form.Control
-            type="text"
+            type="email"
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
             required

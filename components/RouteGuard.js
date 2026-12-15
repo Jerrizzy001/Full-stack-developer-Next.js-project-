@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAtom } from 'jotai';
 import { favouritesAtom, searchHistoryAtom } from '@/store';
 import { getFavourites, getHistory } from '@/lib/userData';
-import { isAuthenticated } from '@/lib/authenticate';
+import { isAuthenticated, waitForAuth } from '@/lib/authenticate';
 
 const PUBLIC_PATHS = ['/', '/_error', '/login', '/register'];
 
@@ -23,6 +23,8 @@ export default function RouteGuard({ children }) {
   }, [setFavouritesList, setSearchHistory]);
 
   const authCheck = useCallback(async (url) => {
+    // Wait for Supabase to restore a saved session before deciding
+    await waitForAuth();
     const path = url.split('?')[0];
     const isPublic = PUBLIC_PATHS.includes(path);
 
