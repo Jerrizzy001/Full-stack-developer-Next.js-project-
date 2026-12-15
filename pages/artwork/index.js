@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
-import Error from 'next/error';
 import { Row, Col, Card, Pagination } from 'react-bootstrap';
 import ArtworkCard from '../../components/ArtworkCard';
 import validObjectIDList from '@/public/data/validObjectIDList.json';
 
 const PER_PAGE = 12;
+// The Met retired its v1 search endpoint on Oct 1, 2026. v1.1 takes the same filters,
+// plus offset/limit (max 500 per request).
+const SEARCH_URL = 'https://collectionapi.metmuseum.org/public/collection/v1.1/search';
+const SEARCH_LIMIT = 500;
 
 export default function Artwork() {
   const [artworkList, setArtworkList] = useState(null);
@@ -14,12 +17,8 @@ export default function Artwork() {
   const router = useRouter();
   const finalQuery = router.asPath.split('?')[1];
 
-  const fetcher = (url) => fetch(url).then((res) => res.json());
   const { data, error } = useSWR(
-    finalQuery
-      ? `https://collectionapi.metmuseum.org/public/collection/v1/search?${finalQuery}`
-      : null,
-    fetcher
+    finalQuery ? `${SEARCH_URL}?${finalQuery}&limit=${SEARCH_LIMIT}` : null
   );
 
   useEffect(() => {
@@ -49,7 +48,16 @@ export default function Artwork() {
     if (page < artworkList.length) setPage((prev) => prev + 1);
   };
 
-  if (error) return <Error statusCode={404} />;
+  if (error) {
+    return (
+      <Card className="mt-4">
+        <Card.Body>
+          <h4>Search isn&apos;t working right now</h4>
+          <p>The Met&apos;s collection didn&apos;t answer. Please try again in a moment.</p>
+        </Card.Body>
+      </Card>
+    );
+  }
   if (!artworkList) return <p>Loading...</p>;
 
   return (

@@ -1,13 +1,22 @@
 import useSWR from "swr";
 import { Card, Button } from "react-bootstrap";
 import Link from "next/link";
-import Error from "next/error";
 
 export default function ArtworkCard({ objectID }) {
   // Fetch artwork details from the Met Museum API using SWR
   const { data, error } = useSWR(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectID}`);
 
-  if (error) return <Error statusCode={404} />;  // Show error if request fails
+  // Some IDs in search results have no public record; show a small note instead of a full 404 page
+  if (error) {
+    return (
+      <Card>
+        <Card.Body>
+          <Card.Title>Not available</Card.Title>
+          <Card.Text>The Met has no public details for object {objectID}.</Card.Text>
+        </Card.Body>
+      </Card>
+    );
+  }
   if (!data) return null;  // Show nothing if data is still loading
 
   return (
